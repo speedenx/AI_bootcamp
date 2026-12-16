@@ -4,12 +4,13 @@ This guide walks you through the app from a fresh start to a finished quiz. If y
 
 ## 1. Start the app
 
-Open PowerShell in the project folder and run:
+Open a terminal in the project folder and run this one line (it works in both PowerShell and Command Prompt):
 
-```powershell
-.venv\Scripts\Activate.ps1
-python app.py
 ```
+.venv\Scripts\python.exe app.py
+```
+
+It uses the project's own Python, which has all the libraries installed. (If you type plain `python app.py` without activating the virtual environment first, you'll get `No module named 'gradio'`.)
 
 When you see `Running on local URL: http://127.0.0.1:7860`, open that address in your browser. Leave the PowerShell window open: closing it stops the app. Press **Ctrl + C** in that window when you're done.
 

@@ -35,6 +35,8 @@ You need Python 3.10 to 3.13 and a free Groq API key.
    python -m venv .venv
    # Windows (PowerShell):
    .venv\Scripts\Activate.ps1
+   # Windows (Command Prompt):
+   .venv\Scripts\activate.bat
    # macOS / Linux:
    source .venv/bin/activate
    ```
@@ -49,10 +51,11 @@ You need Python 3.10 to 3.13 and a free Groq API key.
    # macOS / Linux:
    cp .env.example .env
    ```
-5. **Run the app**
+5. **Run the app** (with the virtual environment activated)
    ```bash
    python app.py
    ```
+   If you see `ModuleNotFoundError: No module named 'gradio'`, the virtual environment isn't active. Run `.venv\Scripts\python.exe app.py` (Windows) or `.venv/bin/python app.py` (macOS/Linux) instead.
 6. Open **http://127.0.0.1:7860** in your browser. Click **Load sample notes** to try it with the included ML101 lecture notes, or upload your own files and click **Index my notes**.
 
 A full walkthrough of every feature is in [docs/HOW_TO_USE.md](docs/HOW_TO_USE.md).
