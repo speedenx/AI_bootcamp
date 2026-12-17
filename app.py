@@ -1,5 +1,5 @@
 """
-Course Notes Tutor - ask questions about your own lecture notes and get quizzed on them.
+NoteSage - ask questions about your own lecture notes and get quizzed on them.
 
 Upload lecture PDFs (or .txt / .md notes). The app finds the most relevant parts of your
 notes for each question, sends only those parts to a Groq-hosted LLM, and returns an
@@ -31,7 +31,7 @@ load_dotenv()
 
 # ── System prompts (the main "design" of the AI's behaviour) ──────────────────
 
-TUTOR_SYSTEM_PROMPT = """You are Course Notes Tutor, a patient study assistant for a university student.
+TUTOR_SYSTEM_PROMPT = """You are NoteSage, a patient study tutor for a university student.
 You answer questions using ONLY the excerpts from the student's own course notes that are given to you.
 
 Rules:
@@ -48,7 +48,7 @@ Rules:
    for another subject, personal advice), politely say you can only help with the uploaded notes.
 """
 
-QUIZ_SYSTEM_PROMPT = """You are Course Notes Tutor's quiz writer. You write multiple-choice practice
+QUIZ_SYSTEM_PROMPT = """You are NoteSage's quiz writer. You write multiple-choice practice
 questions that test understanding of the student's course notes.
 
 Rules:
@@ -322,11 +322,11 @@ def ui_make_quiz(topic, count, difficulty, index):
 
 def build_ui():
     """Lay out the Gradio app: notes panel, Ask tab and Quiz tab."""
-    with gr.Blocks(title="Course Notes Tutor", theme=gr.themes.Soft()) as demo:
+    with gr.Blocks(title="NoteSage", theme=gr.themes.Soft()) as demo:
         index_state = gr.State(NotesIndex())
         quiz_state = gr.State([])
 
-        gr.Markdown("# 📚 Course Notes Tutor\nAsk questions about **your own lecture notes** and get "
+        gr.Markdown("# 📚 NoteSage\nAsk questions about **your own lecture notes** and get "
                     "answers with page citations, or quiz yourself before the exam.")
         try:
             get_client()

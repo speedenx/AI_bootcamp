@@ -1,12 +1,12 @@
-# Course Notes Tutor
+# NoteSage 📚
 
 ## 1. Project Title and Description
 
-**Course Notes Tutor** is a study app that answers questions **only from your own lecture notes** (PDF, .txt or .md), cites the file and page for every answer, and generates multiple-choice practice quizzes that it marks for you. It is for students revising for tests and exams from their own course material.
+**NoteSage** is a study app that answers questions **only from your own lecture notes** (PDF, .txt or .md), cites the file and page for every answer, and generates multiple-choice practice quizzes that it marks for you. It is for students revising for tests and exams from their own course material.
 
 ## 2. Problem Statement
 
-When revising, students spend more time *finding* where a topic was covered across 100+ pages of lecture slides than actually understanding it. General chatbots answer from the internet instead of the student's own module, may contradict what the lecturer taught, and cannot point to the page to reread. Course Notes Tutor keeps the AI grounded in the uploaded notes, shows its sources, and turns the same notes into practice questions.
+When revising, students spend more time *finding* where a topic was covered across 100+ pages of lecture slides than actually understanding it. General chatbots answer from the internet instead of the student's own module, may contradict what the lecturer taught, and cannot point to the page to reread. NoteSage keeps the AI grounded in the uploaded notes, shows its sources, and turns the same notes into practice questions.
 
 ## 3. Technology Stack
 

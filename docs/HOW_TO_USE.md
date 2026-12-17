@@ -1,4 +1,4 @@
-# How to use Course Notes Tutor
+# How to use NoteSage
 
 This guide walks you through the app from a fresh start to a finished quiz. If you haven't installed it yet, follow **Setup Instructions** in the [README](../README.md) first.
 
