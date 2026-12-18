@@ -23,6 +23,7 @@ except ImportError:
 
 import gradio as gr
 import groq
+import httpx
 from dotenv import load_dotenv
 
 from notes_index import NotesIndex, NotesIndexError
@@ -85,7 +86,26 @@ def get_client() -> groq.Groq:
             "No Groq API key found. Copy .env.example to .env, paste your key from "
             "https://console.groq.com/keys after GROQ_API_KEY=, then restart the app."
         )
-    return groq.Groq(api_key=api_key, timeout=60, max_retries=1)
+    return groq.Groq(api_key=api_key, timeout=60, max_retries=1, http_client=_http_client())
+
+
+_HTTP_CLIENT = None
+
+
+def _http_client() -> httpx.Client:
+    """Reuse one HTTP connection to Groq, connecting over IPv4.
+
+    On networks where IPv6 is advertised but does not work, Python waits about
+    20 seconds per IPv6 address before falling back to IPv4, which made every
+    answer take 40+ seconds. Binding to 0.0.0.0 forces IPv4 straight away.
+    Set GROQ_FORCE_IPV4=0 in .env to turn this off.
+    """
+    global _HTTP_CLIENT
+    if _HTTP_CLIENT is None:
+        force_ipv4 = os.getenv("GROQ_FORCE_IPV4", "1").strip() != "0"
+        transport = httpx.HTTPTransport(local_address="0.0.0.0") if force_ipv4 else None
+        _HTTP_CLIENT = groq.DefaultHttpxClient(transport=transport)
+    return _HTTP_CLIENT
 
 
 def call_llm(system_prompt: str, user_prompt: str, json_mode: bool = False,
