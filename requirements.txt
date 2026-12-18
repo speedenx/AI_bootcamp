@@ -1,4 +1,4 @@
-# Course Notes Tutor - Python 3.10 to 3.13 recommended (tested on 3.11)
+# NoteSage - Python 3.10 or newer (tested on 3.11 and 3.14)
 groq>=0.30,<1          # Groq API client (the LLM)
 gradio>=5,<6           # web user interface
 pypdf>=4               # reads text out of PDF files

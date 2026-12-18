@@ -12,7 +12,7 @@ When revising, students spend more time *finding* where a topic was covered acro
 
 | Part | Used |
 |---|---|
-| Language | Python 3.10+ (tested on 3.11) |
+| Language | Python 3.10+ (tested on 3.11 and 3.14) |
 | AI API | [Groq API](https://console.groq.com) (free tier), default model `openai/gpt-oss-120b` |
 | Libraries | `groq`, `gradio` (web UI), `pypdf` (reads PDF text), `python-dotenv` (loads the API key), `truststore` (uses the OS certificate store for HTTPS) |
 | Retrieval | BM25 keyword ranking written in plain Python (`notes_index.py`), no vector database needed |
@@ -23,7 +23,7 @@ The two system prompts, `TUTOR_SYSTEM_PROMPT` and `QUIZ_SYSTEM_PROMPT`, are name
 
 ## 4. Setup Instructions
 
-You need Python 3.10 to 3.13 and a free Groq API key.
+You need Python 3.10 or newer (tested on 3.11 and 3.14) and a free Groq API key.
 
 1. **Clone the repository**
    ```bash
