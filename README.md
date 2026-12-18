@@ -51,7 +51,7 @@ You need Python 3.10 or newer (tested on 3.11 and 3.14) and a free Groq API key.
    # macOS / Linux:
    cp .env.example .env
    ```
-5. **Run the app** (with the virtual environment activated)
+5. **Run the app** (with the virtual environment activated). On Windows you can skip steps 2 to 5: just double-click `run.bat`, which creates the environment, installs everything, asks for your key the first time and opens the app in your browser.
    ```bash
    python app.py
    ```
@@ -137,6 +137,7 @@ notes_index.py       PDF/text loading, chunking with page numbers, BM25 search
 sample_notes/        ML101 sample lecture notes used for the demo
 docs/HOW_TO_USE.md   Step-by-step user guide
 requirements.txt     Python dependencies
+run.bat              Windows one-click launcher (setup + start)
 .env.example         Template for the API key (copy to .env)
 ```
 
